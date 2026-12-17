@@ -1,0 +1,26 @@
+[project]
+name = "nexora-ai"
+version = "0.1.0"
+description = "NEXORA AI — Your Intelligent Personal Assistant"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = ["frontend", "alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC"]
+ignore = ["S101", "S311", "B008", "S603", "S607", "S108", "S110", "S112", "E501", "E741", "ASYNC109", "ASYNC230", "UP042"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
+"sandbox/runner.py" = ["S104"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["backend", "ai_engine", "automation", "document_processing", "tests"]
+known-third-party = ["alembic"]
